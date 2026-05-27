@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vertederos Clandestinos | Conciencia Ambiental</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --black:#0b0b0b;
+      --dark:#111;
+      --green:#0d3b2e;
+      --green-light:#1f6b53;
+      --yellow:#f5c542;
+      --white:#f8f8f8;
+      --gray:#cfcfcf;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--black);
+      color:var(--white);
+      overflow-x:hidden;
+      line-height:1.7;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:var(--green-light);
+      border-radius:20px;
+    }
+
+    header{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:40px;
+      position:relative;
+      overflow:hidden;
+      background:
+      linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
+      url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1974&auto=format&fit=crop') center/cover;
+    }
+
+    header::before{
+      content:"";
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:radial-gradient(circle,var(--green-light),transparent 70%);
+      top:-150px;
+      right:-150px;
+      opacity:.4;
+      animation:float 8s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(25px);}
+    }
+
+    .hero{
+      max-width:900px;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      font-weight:900;
+      margin-bottom:20px;
+      color:var(--yellow);
+      text-transform:uppercase;
+      letter-spacing:2px;
+    }
+
+    .hero p{
+      font-size:1.3rem;
+      color:var(--gray);
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 28px;
+      background:var(--green);
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      transition:.3s;
+      border:2px solid var(--green-light);
+      font-weight:700;
+    }
+
+    .btn:hover{
+      background:var(--yellow);
+      color:black;
+      transform:translateY(-3px);
+    }
+
+    section{
+      padding:100px 10%;
+      position:relative;
+    }
+
+    .section-title{
+      font-size:2.7rem;
+      margin-bottom:30px;
+      color:var(--yellow);
+      position:relative;
+    }
+
+    .section-title::after{
+      content:"";
+      width:100px;
+      height:4px;
+      background:var(--green-light);
+      position:absolute;
+      left:0;
+      bottom:-10px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:35px;
+      border-radius:24px;
+      margin-top:30px;
+      backdrop-filter:blur(8px);
+      transition:.4s;
+      box-shadow:0 10px 40px rgba(0,0,0,.4);
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:var(--green-light);
+    }
+
+    .card p{
+      color:#ddd;
+      margin-bottom:18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .impact-box{
+      background:linear-gradient(180deg,#111,#0d3b2e);
+      border-radius:20px;
+      padding:30px;
+      transition:.4s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .impact-box:hover{
+      transform:scale(1.03);
+      background:linear-gradient(180deg,#163f32,#0f221c);
+    }
+
+    .impact-box h3{
+      color:var(--yellow);
+      margin-bottom:15px;
+      font-size:1.3rem;
+    }
+
+    .quote{
+      margin-top:40px;
+      padding:35px;
+      border-left:5px solid var(--yellow);
+      background:#101010;
+      font-style:italic;
+      font-size:1.2rem;
+      color:#e6e6e6;
+    }
+
+    .sources ul{
+      margin-top:20px;
+      padding-left:20px;
+    }
+
+    .sources li{
+      margin-bottom:14px;
+      color:#ddd;
+    }
+
+    footer{
+      background:#050505;
+      text-align:center;
+      padding:50px 20px;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    footer p{
+      color:#aaa;
+    }
+
+    /* Animation */
+    .reveal{
+      opacity:0;
+      transform:translateY(50px);
+      transition:all 1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.6rem;
+      }
+
+      .hero p{
+        font-size:1rem;
+      }
+
+      .section-title{
+        font-size:2rem;
+      }
+
+      section{
+        padding:80px 8%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="hero">
+      <h1>Vertederos Clandestinos</h1>
+      <p>
+        Una problemática ambiental y social que amenaza ecosistemas,
+        comunidades y la salud pública.
+      </p>
+
+      <a href="#origen" class="btn">Explorar Información</a>
+    </div>
+  </header>
+
+  <section id="origen" class="reveal">
+    <h2 class="section-title">El Origen del Problema</h2>
+
+    <div class="card">
+      <p>
+        Los vertederos clandestinos o basurales a cielo abierto son focos de disposición de residuos que operan al margen de la ley y sin las medidas de mitigación técnica necesarias.
+      </p>
+
+      <p>
+        Investigadores de la Universidad de Chile (UChile) advierten que este fenómeno está estrechamente ligado a un paradigma de consumo acelerado y desecho constante, donde la vida útil de los productos es cada vez menor.
+      </p>
+
+      <p>
+        La saturación de los rellenos sanitarios formales y la falta de planificación urbana —un problema documentado también por la Universidad de Barcelona (UB) en metrópolis latinoamericanas— empujan la creación de estos focos ilegales, agotando recursos naturales como tierras fértiles y fuentes de agua.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="section-title">Impacto Ambiental Devastador</h2>
+
+    <div class="grid">
+
+      <div class="impact-box">
+        <h3>Contaminación de napas subterráneas</h3>
+        <p>
+          La Universidad Nacional de Cuyo (UNCuyo) advierte que los lixiviados se filtran en el suelo, contaminando acuíferos utilizados para el riego agrícola o el consumo humano.
+        </p>
+      </div>
+
+      <div class="impact-box">
+        <h3>Alteración del ecosistema acuático</h3>
+        <p>
+          Estudios de la Universidad Nacional Autónoma de México (UNAM) demuestran cómo la acumulación de residuos afecta gravemente la línea de costa y la fauna marina.
+        </p>
+      </div>
+
+      <div class="impact-box">
+        <h3>Incendios y emisiones tóxicas</h3>
+        <p>
+          La acumulación descontrolada genera gases como metano y sulfuros. Las quemas ilegales liberan toxinas y gases de efecto invernadero.
+        </p>
+      </div>
+
+      <div class="impact-box">
+        <h3>Inundaciones y anegamientos</h3>
+        <p>
+          Los escombros arrojados en canales y cauces fluviales obstruyen el escurrimiento del agua y aceleran los desbordes.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="section-title">Una Crisis de Salud Pública</h2>
+
+    <div class="card">
+      <p>
+        El impacto directo sobre las comunidades aledañas es severo y, a menudo, silencioso.
+      </p>
+
+      <p>
+        Las partículas en suspensión y los gases derivados de la quema de basura afectan directamente las vías respiratorias y provocan enfermedades de la piel, según análisis de la Universidad Nacional de Quilmes (UNQ).
+      </p>
+
+      <p>
+        La acumulación de agua y materia orgánica favorece la proliferación de mosquitos transmisores de dengue y zika, además de roedores y moscas.
+      </p>
+
+      <p>
+        La exposición constante a metales pesados y compuestos químicos volatilizados está asociada al desarrollo de enfermedades crónicas e incluso ciertos tipos de cáncer.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="section-title">Injusticia Ambiental y Vulnerabilidad Social</h2>
+
+    <div class="quote">
+      “Se genera un proceso de injusticia ambiental en la medida que los grupos sociales más vulnerables reciben en forma desproporcionadamente alta los efectos adversos de las amenazas naturales, contaminación y deposición de residuos.”
+    </div>
+
+    <div class="card">
+      <p>
+        La geografía de los vertederos clandestinos no es aleatoria. Investigaciones académicas concluyen que estos basurales suelen establecerse en la periferia, cerca de asentamientos de menores ingresos.
+      </p>
+
+      <p>
+        Esto crea un ciclo de vulnerabilidad: la degradación del paisaje devalúa las propiedades, reduce el control social en las calles y condena a las poblaciones más pobres a convivir con la toxicidad.
+      </p>
+    </div>
+  </section>
+
+  <section class="sources reveal">
+    <h2 class="section-title">Fuentes Académicas Consultadas</h2>
+
+    <div class="card">
+      <ul>
+        <li>Universidad de Chile (UChile): Estudios sobre manejo de residuos y localización de vertederos ilegales.</li>
+
+        <li>Universidad Nacional Autónoma de México (UNAM): “Contaminación por residuos sólidos”.</li>
+
+        <li>Universidad de Barcelona (UB): “Cooperativismo y reciclado: estrategias de supervivencia y colapso de vertederos”.</li>
+
+        <li>Universidad Nacional de Cuyo (UNCuyo): Investigaciones sobre lixiviados y contaminación de napas.</li>
+
+        <li>Universidad Nacional de Quilmes (UNQ): Estudios sobre problemáticas ambientales y de salud en basurales.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Este sitio web tiene un propósito educativo e informativo para concientizar sobre el cuidado del medio ambiente.
+    </p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    window.addEventListener('scroll', () => {
+      reveals.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if(top < windowHeight - 100){
+          section.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
